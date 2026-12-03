@@ -60,3 +60,77 @@
     color: white;
     border-color: #3273dc;
 }
+
+/* ------------------------------------------------------------------------- */
+/*                                  Spacing                                  */
+/* ------------------------------------------------------------------------- */
+
+/* Venue line under the title ("WACV 2027"). Bulma pulls a .subtitle 1.25rem up
+   under a .title, which is tuned for its 3rem title; ours is 2rem (xx-large),
+   so the venue sat on the title's descenders. */
+.title.publication-title + .subtitle.publication-subtitle {
+    margin-top: -0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Motivation video: a clear break before the applications intro below it. */
+#sec\:motivation {
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+}
+
+/* Keep the TOC's margins inside it. Otherwise they collapse out of the element
+   whose height app.js locks when the TOC starts floating, and the page jumps 24px. */
+#navbar-apps,
+#navbar-method {
+    display: flow-root;
+}
+
+/* Intro text -> TOC: 0.5rem here + the TOC's 1.5em top margin = 2rem. */
+#div-app p.tldr,
+#div-method p.tldr {
+    margin-bottom: 0.5rem;
+}
+
+/* TOC -> the first card it links to (was 152px / 98px). */
+#sec\:effect-generation,
+#sec\:comparison {
+    padding-top: 1rem;
+}
+
+#div-method {
+    padding-bottom: 0;
+}
+
+/* Floating TOC: drop the in-page margins, so the bar is 88px tall, not 136px. */
+#navbar-apps.navbar-active .btn-group,
+#navbar-method.navbar-active .btn-group {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* TOC jumps: land each section title below the floating bar; for the first card,
+   stop high enough that the in-page TOC above it stays fully visible. */
+section[id^="sec:"] {
+    scroll-margin-top: 2rem;
+}
+
+#sec\:effect-generation,
+#sec\:comparison {
+    scroll-margin-top: 6rem;
+}
+
+@media screen and (max-width: 768px) {
+    #sec\:motivation {
+        padding-bottom: 2.5rem;
+    }
+
+    section[id^="sec:"] {
+        scroll-margin-top: 7.5rem;
+    }
+
+    #sec\:effect-generation,
+    #sec\:comparison {
+        scroll-margin-top: 9.5rem;
+    }
+}

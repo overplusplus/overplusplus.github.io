@@ -360,14 +360,6 @@ footer {
   content: '"';
 }
 
-#div-app {
-   height: 150px;
-}
-
-#div-app {
-  height: 200px;
-}
-
 .tldr {
   font-size: 20px;
 }
@@ -715,14 +707,6 @@ p {
     padding-left: 0.5em;
     list-style-type: none;
     font-size: 14px;
-  }
-
-  #div-app {
-    height: 320px;
-  }
-
-  #div-method {
-    height: 450px;
   }
 
   p {
